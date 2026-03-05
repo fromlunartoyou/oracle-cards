@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+
+body{
+text-align:center;
+font-family:serif;
+background:#f4f1ea;
+padding:40px;
+}
+
+button{
+padding:12px 26px;
+font-size:16px;
+cursor:pointer;
+}
+
+img{
+margin-top:20px;
+max-width:320px;
+border-radius:12px;
+}
+
+.caption{
+margin-top:12px;
+max-width:320px;
+margin-left:auto;
+margin-right:auto;
+font-size:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<button onclick="draw()">Claim</button>
+
+<div id="card"></div>
+
+<script>
+
+const cards = [
+
+{
+img:"card1.jpg",
+text:"Trust the direction your heart quietly points toward."
+},
+
+{
+img:"card2.jpg",
+text:"Release what you keep trying to control."
+},
+
+{
+img:"card3.jpg",
+text:"Clarity arrives when you stop forcing answers."
+},
+
+{
+img:"card4.jpg",
+text:"Something new begins once you allow the old to end."
+}
+
+];
+
+function draw(){
+
+const randomIndex = Math.floor(Math.random() * cards.length);
+
+const card = cards[randomIndex];
+
+document.getElementById("card").innerHTML =
+`<img src="${card.img}">
+<div class="caption">${card.text}</div>`;
+
+}
+
+</script>
+
+</body>
+</html>
